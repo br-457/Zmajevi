@@ -23,13 +23,13 @@ The program runs directly in a web browser. It does not need an account, a serve
 | Light and dark mode | Switch between two color themes. |
 | Languages | Use the interface in English or Slovenian. |
 
-## Download
+## Download the Windows desktop app
 
-**Windows (64-bit): [Download Zmajevi-Windows-x64.exe](https://github.com/br-457/Zmajevi/raw/main/Zmajevi-Windows-x64.exe)**
+**[Zmajevi v0.5.2 — Windows desktop release](https://github.com/br-457/Zmajevi/releases/tag/v0.5.2)**
 
-The Windows EXE is a small, portable launcher. It contains the same editor as the HTML version, extracts it to your local application folder, and opens it in your default web browser. It does not need a separate installer or an internet connection to run the editor.
+Download `Zmajevi-v0.5.2-Windows-x64.exe` from the release. It is a standalone portable desktop app with its own window, not a shortcut or a launcher for your normal web browser. It includes the editor and its rendering engine, so no additional browser or internet connection is required to use it.
 
-The executable is unsigned and has been checked for the correct Windows x64 file format and embedded content. It has not yet been run on a real Windows computer.
+If the release is not available yet, the build status is shown on the [Actions page](https://github.com/br-457/Zmajevi/actions). The executable is unsigned.
 
 ## Getting started in a browser
 
@@ -45,15 +45,16 @@ You can also use the standalone HTML version without an installer on any operati
 | File or folder | What's inside |
 | --- | --- |
 | [index.html](index.html) | The complete Zmajevi editor, version 0.5.1. |
-| [Zmajevi-Windows-x64.exe](Zmajevi-Windows-x64.exe) | Portable launcher for 64-bit Windows. |
-| [windows](windows/) | Open-source launcher and build script. |
+| [desktop](desktop/) | The desktop app source code. |
+| [package.json](package.json) | Desktop app dependencies and packaging settings. |
+| [Windows build workflow](.github/workflows/windows-desktop.yml) | Builds and tests the Windows EXE. |
 | [tests](tests/) | A test for language and theme settings. |
 
 ## Current version
 
-**Zmajevi v0.5.1**
+**Zmajevi v0.5.2**
 
-This version fixes a problem where the light and dark mode label could become incorrect when switching between English and Slovenian. The selected theme and language now stay in sync.
+Version 0.5.2 adds a real desktop app with its own window. It keeps the editor from version 0.5.1, including the fix for the light and dark mode label when switching between languages.
 
 For those interested in the code, the theme and language regression test can be run with Node.js:
 
@@ -63,21 +64,27 @@ node tests/theme.test.cjs
 
 This checks the theme and language logic using a simulated document. It is not a full browser test.
 
-## Build the Windows launcher
+## Build the desktop app
 
-On a Linux x86-64 build environment with Python 3 and GNU binutils, run:
+To work on the desktop version, install Node.js and run:
 
 ```bash
-python3 windows/build.py
+npm install
+npm start
 ```
 
-This produces `Zmajevi-Windows-x64.exe` from the exact contents of `index.html` without third-party dependencies. The source code is in `windows/launcher.S` and `windows/build.py`.
+On Windows, build the portable EXE with:
+
+```bash
+npm run build:win
+```
+
+The packaged executable will be in the `dist` folder. GitHub Actions also builds it on a Windows runner, runs the editor tests, checks that the packaged desktop app opens correctly, and publishes the release if the checks pass.
 
 ## Ideas for the future
 
 Some things that could be improved in future versions:
 
-- A native desktop window instead of the browser-based launcher.
 - More built-in fonts and patterns.
 - Improvements to the drawing preview and editing tools.
 - Better project saving and loading.

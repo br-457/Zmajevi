@@ -1,0 +1,77 @@
+name: Build Windows desktop app
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'desktop/**'
+      - 'build/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tests/**'
+      - '.github/workflows/windows-desktop.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install build tools
+        run: npm install --no-audit --no-fund
+      - name: Run editor tests
+        run: npm test
+      - name: Package portable Windows executable
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run build:win
+      - name: Verify the actual desktop executable
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $app = Join-Path $PWD 'dist\win-unpacked\Zmajevi.exe'
+          if (!(Test-Path $app)) { throw 'Packaged application is missing' }
+          $proc = Start-Process -FilePath $app -ArgumentList '--smoke-test' -PassThru
+          if (!$proc.WaitForExit(60000)) { $proc.Kill(); throw 'Desktop smoke test timed out' }
+          if ($proc.ExitCode -ne 0) { throw "Desktop smoke test failed: $($proc.ExitCode)" }
+          $exe = Get-Item 'dist/Zmajevi-v0.5.2-Windows-x64.exe'
+          if ($exe.Length -lt 10000000) { throw 'Portable file is unexpectedly small' }
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $($exe.Name)" | Set-Content -Encoding ascii 'dist/SHA256SUMS.txt'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Zmajevi-Windows-x64
+          path: |
+            dist/Zmajevi-v0.5.2-Windows-x64.exe
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Zmajevi-Windows-x64
+          path: release
+      - name: Publish desktop release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v0.5.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release v0.5.2 already exists; not overwriting it.'
+          else
+            gh release create v0.5.2 release/Zmajevi-v0.5.2-Windows-x64.exe release/SHA256SUMS.txt \
+              --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title 'Zmajevi v0.5.2 — Windows desktop' \
+              --notes 'Standalone portable Windows x64 desktop application. Opens its own offline window, not a browser tab. Includes the existing editor. The executable is unsigned; the packaged desktop application passed an automated startup smoke test.'
+          fi

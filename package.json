@@ -1,0 +1,27 @@
+{
+  "name": "zmajevi",
+  "productName": "Zmajevi",
+  "version": "0.5.2",
+  "description": "Offline desktop editor for pen-plotter designs",
+  "author": "Zmajevi contributors",
+  "license": "MIT",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/theme.test.cjs && node --check desktop/main.cjs",
+    "build:win": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.br457.zmajevi",
+    "productName": "Zmajevi",
+    "asar": true,
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["desktop/main.cjs", "index.html", "LICENSE", "build/icon.ico"],
+    "win": { "icon": "build/icon.ico", "target": [{ "target": "portable", "arch": ["x64"] }] },
+    "portable": { "artifactName": "Zmajevi-v${version}-Windows-x64.exe" }
+  }
+}
