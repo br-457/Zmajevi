@@ -23,20 +23,30 @@ The program runs directly in a web browser. It does not need an account, a serve
 | Light and dark mode | Switch between two color themes. |
 | Languages | Use the interface in English or Slovenian. |
 
-## Getting started
+## Download
+
+**Windows (64-bit): [Download Zmajevi-Windows-x64.exe](https://github.com/br-457/Zmajevi/raw/main/Zmajevi-Windows-x64.exe)**
+
+The Windows EXE is a small, portable launcher. It contains the same editor as the HTML version, extracts it to your local application folder, and opens it in your default web browser. It does not need a separate installer or an internet connection to run the editor.
+
+The executable is unsigned and has been checked for the correct Windows x64 file format and embedded content. It has not yet been run on a real Windows computer.
+
+## Getting started in a browser
 
 1. Download the project using the green **Code** button and choose **Download ZIP**.
 2. Extract the downloaded ZIP folder.
 3. Open [`index.html`](index.html) in a modern web browser.
 4. Start creating and experimenting with your own designs.
 
-The current version is a standalone HTML app. You do not need to install additional software to open it. A Windows EXE is not included in this version.
+You can also use the standalone HTML version without an installer on any operating system with a modern browser.
 
 ## Project files
 
 | File or folder | What's inside |
 | --- | --- |
 | [index.html](index.html) | The complete Zmajevi editor, version 0.5.1. |
+| [Zmajevi-Windows-x64.exe](Zmajevi-Windows-x64.exe) | Portable launcher for 64-bit Windows. |
+| [windows](windows/) | Open-source launcher and build script. |
 | [tests](tests/) | A test for language and theme settings. |
 
 ## Current version
@@ -53,11 +63,21 @@ node tests/theme.test.cjs
 
 This checks the theme and language logic using a simulated document. It is not a full browser test.
 
+## Build the Windows launcher
+
+On a Linux x86-64 build environment with Python 3 and GNU binutils, run:
+
+```bash
+python3 windows/build.py
+```
+
+This produces `Zmajevi-Windows-x64.exe` from the exact contents of `index.html` without third-party dependencies. The source code is in `windows/launcher.S` and `windows/build.py`.
+
 ## Ideas for the future
 
 Some things that could be improved in future versions:
 
-- A desktop app for Windows.
+- A native desktop window instead of the browser-based launcher.
 - More built-in fonts and patterns.
 - Improvements to the drawing preview and editing tools.
 - Better project saving and loading.
