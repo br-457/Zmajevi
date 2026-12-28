@@ -8,7 +8,7 @@ I wanted to make a program that is easy to understand, but still gives the user 
 
 The editor works offline and is available as a Windows desktop app or a standalone HTML file.
 
-[**Download for Windows**](https://github.com/br-457/Zmajevi/releases/download/v0.5.3/Zmajevi-v0.5.3-Windows-x64.exe) · [Latest release](https://github.com/br-457/Zmajevi/releases/tag/v0.5.3) · [Report a bug](https://github.com/br-457/Zmajevi/issues)
+[**Download for Windows**](https://github.com/br-457/Zmajevi/releases/download/v0.5.4/Zmajevi-v0.5.4-Windows-x64.exe) · [Latest release](https://github.com/br-457/Zmajevi/releases/tag/v0.5.4) · [Report a bug](https://github.com/br-457/Zmajevi/issues)
 
 ## Features
 
@@ -23,9 +23,9 @@ The editor works offline and is available as a Windows desktop app or a standalo
 
 ### Windows desktop app
 
-The latest version is **v0.5.3**. It is a portable app for 64-bit Windows with its own window, so it does not open your normal web browser.
+The latest version is **v0.5.4**. It is a portable app for 64-bit Windows with its own window, so it does not open your normal web browser.
 
-Download the EXE from the [release page](https://github.com/br-457/Zmajevi/releases/tag/v0.5.3). No separate installer or account is required. The Windows build passed automated editor and desktop startup tests, including language, theme, drawing preview and the P1P profile.
+Download the EXE from the [release page](https://github.com/br-457/Zmajevi/releases/tag/v0.5.4). No separate installer or account is required. The Windows build passed automated editor and desktop startup tests, including language, theme, drawing preview, P1P/P1S profiles and drawing boundary review.
 
 ### Browser version
 
@@ -49,7 +49,7 @@ Zmajevi is a new project and the Windows executable is not digitally signed yet.
 
 This warning is not the same as a confirmed antivirus detection. The file should still be treated carefully. Do not disable your security protection or run a file that has been identified as a threat.
 
-The release includes a [SHA-256 checksum](https://github.com/br-457/Zmajevi/releases/download/v0.5.3/SHA256SUMS.txt) to help verify that the downloaded file matches the published release. A matching checksum does not guarantee safety. For more information, see [Microsoft's explanation of SmartScreen reputation](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation).
+The release includes a [SHA-256 checksum](https://github.com/br-457/Zmajevi/releases/download/v0.5.4/SHA256SUMS.txt) to help verify that the downloaded file matches the published release. A matching checksum does not guarantee safety. For more information, see [Microsoft's explanation of SmartScreen reputation](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation).
 
 ## Project structure
 
