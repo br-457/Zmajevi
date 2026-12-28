@@ -1,116 +1,78 @@
 # Zmajevi
 
-Zmajevi is a free and open-source project for creating drawings with a pen plotter.
+**An open-source 3D plotter design editor and Windows desktop app.**
 
-## About the project
+Zmajevi is my project for creating text, drawings and patterns for a pen plotter. I wanted to make a program that is easy to understand, but still gives the user enough control over how a drawing looks.
 
-I wanted to make a program that is simple enough to use without spending a lot of time learning how it works, but still has enough options to create different designs. The idea is to have one place where you can add text, import a drawing, change its size and position, and see what the finished design might look like.
+The editor works offline and is available as a Windows desktop app or a standalone HTML file.
 
-The program runs directly in a web browser. It does not need an account, a server, or a complicated installation. I also wanted the project to be open source so other people can look at the code, change it, and suggest improvements.
+[**Download for Windows**](https://github.com/br-457/Zmajevi/releases/download/v0.5.2/Zmajevi-v0.5.2-Windows-x64.exe) · [Latest release](https://github.com/br-457/Zmajevi/releases/tag/v0.5.2) · [Report a bug](https://github.com/br-457/Zmajevi/issues)
 
-## What can you do with Zmajevi?
+## Features
 
-| Feature | Description |
+- **Text and fonts:** change the font, letter height, letter spacing and line spacing, or import your own fonts.
+- **Drawing tools:** import SVG files, create patterns and choose between letter outlines and filled letters.
+- **Design editing:** move, resize and rotate objects using the editor. Individual letters can also have a fixed or random rotation.
+- **Work area:** select a printer bed profile or enter custom dimensions. Preview your drawing and its position on the work area.
+- **Interface:** switch between light and dark mode and between English and Slovenian.
+
+## Getting started
+
+### Windows desktop app
+
+The latest version is **v0.5.2**. It is a portable app for 64-bit Windows with its own window, so it does not open your normal web browser.
+
+Download the EXE from the [release page](https://github.com/br-457/Zmajevi/releases/tag/v0.5.2). No separate installer or account is required. The Windows build passed an automated startup test.
+
+### Browser version
+
+If you prefer the HTML version, download the source code as a ZIP from this repository, extract it, and open [`index.html`](index.html) in a modern browser.
+
+## Why does Windows show a SmartScreen warning?
+
+Zmajevi is a new project and the Windows executable is not digitally signed yet. Microsoft Defender SmartScreen checks the reputation of downloaded applications and their publishers. That is why Windows may show **"Windows protected your PC."**
+
+This warning is not the same as a confirmed antivirus detection. The file should still be treated carefully. Do not disable your security protection or run a file that has been identified as a threat.
+
+The release includes a [SHA-256 checksum](https://github.com/br-457/Zmajevi/releases/download/v0.5.2/SHA256SUMS.txt) to help verify that the downloaded file matches the published release. A matching checksum does not guarantee safety. For more information, see [Microsoft's explanation of SmartScreen reputation](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation).
+
+## Project structure
+
+| File or folder | Purpose |
 | --- | --- |
-| Text editor | Write your own text and change the font, letter height, letter spacing, and line spacing. |
-| Custom fonts | Import your own supported font files instead of only using the included fonts. |
-| Letter outlines and fill | Choose between outline letters and letters filled with lines. |
-| SVG and patterns | Import an SVG drawing or create a pattern inside the editor. |
-| Resize and move | Select the design and drag the handles to change its size, shape, or position. |
-| Rotation | Rotate the whole design or give individual letters a fixed or random angle. |
-| Drawing preview | See the drawing and its paths on the virtual work area before exporting. |
-| Custom work area | Choose a printer profile or enter custom dimensions. |
-| Light and dark mode | Switch between two color themes. |
-| Languages | Use the interface in English or Slovenian. |
+| [index.html](index.html) | The complete plotter design editor. |
+| [desktop/](desktop/) | The Electron desktop application. |
+| [package.json](package.json) | App information and build configuration. |
+| [tests/](tests/) | Tests for language and theme settings. |
+| [.github/workflows/](.github/workflows/) | Automated Windows build and release process. |
 
-## Download the Windows desktop app
+## Development
 
-**[Zmajevi v0.5.2 — Windows desktop release](https://github.com/br-457/Zmajevi/releases/tag/v0.5.2)**
-
-Download `Zmajevi-v0.5.2-Windows-x64.exe` from the release. It is a standalone portable desktop app with its own window, not a shortcut or a launcher for your normal web browser. It includes the editor and its rendering engine, so no additional browser or internet connection is required to use it.
-
-If the release is not available yet, the build status is shown on the [Actions page](https://github.com/br-457/Zmajevi/actions). The executable is unsigned.
-
-
-### Windows security and download verification
-
-The Windows desktop release is currently unsigned. Microsoft Defender SmartScreen may show a reputation warning for new or unsigned software. A reputation warning is not the same as a confirmed antivirus malware detection, and the warning should not be ignored. If Windows reports a threat, do not run the file.
-
-The official release includes a [SHA-256 checksum file](https://github.com/br-457/Zmajevi/releases/download/v0.5.2/SHA256SUMS.txt). To verify the downloaded EXE without executing it, open PowerShell in its download folder and run:
-
-```powershell
-Get-FileHash .\Zmajevi-v0.5.2-Windows-x64.exe -Algorithm SHA256
-```
-
-Expected SHA-256: `40b26ed736a608d679381f09f867ed2879d369045991ebffc265314c86408acc`.
-
-A matching checksum verifies that the file matches the published release. It does not prove that the file is safe or remove a SmartScreen warning. Do not disable Defender or SmartScreen. A future release needs a valid code-signing certificate and established publisher reputation; see [Microsoft's guidance on SmartScreen reputation](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation).
-
-## Getting started in a browser
-
-1. Download the project using the green **Code** button and choose **Download ZIP**.
-2. Extract the downloaded ZIP folder.
-3. Open [`index.html`](index.html) in a modern web browser.
-4. Start creating and experimenting with your own designs.
-
-You can also use the standalone HTML version without an installer on any operating system with a modern browser.
-
-## Project files
-
-| File or folder | What's inside |
-| --- | --- |
-| [index.html](index.html) | The complete Zmajevi editor, version 0.5.1. |
-| [desktop](desktop/) | The desktop app source code. |
-| [package.json](package.json) | Desktop app dependencies and packaging settings. |
-| [Windows build workflow](.github/workflows/windows-desktop.yml) | Builds and tests the Windows EXE. |
-| [tests](tests/) | A test for language and theme settings. |
-
-## Current version
-
-**Zmajevi v0.5.2**
-
-Version 0.5.2 adds a real desktop app with its own window. It keeps the editor from version 0.5.1, including the fix for the light and dark mode label when switching between languages.
-
-For those interested in the code, the theme and language regression test can be run with Node.js:
-
-```bash
-node tests/theme.test.cjs
-```
-
-This checks the theme and language logic using a simulated document. It is not a full browser test.
-
-## Build the desktop app
-
-To work on the desktop version, install Node.js and run:
+If you want to work on the source code, you will need Node.js. Install the project dependencies and start the desktop app:
 
 ```bash
 npm install
 npm start
 ```
 
-On Windows, build the portable EXE with:
+To run the tests:
+
+```bash
+npm test
+```
+
+To build the portable Windows version:
 
 ```bash
 npm run build:win
 ```
 
-The packaged executable will be in the `dist` folder. GitHub Actions also builds it on a Windows runner, runs the editor tests, checks that the packaged desktop app opens correctly, and publishes the release if the checks pass.
+## Current status
 
-## Ideas for the future
+Zmajevi is still being developed. I plan to improve the editor, add more design options and fix problems as they are found.
 
-Some things that could be improved in future versions:
+If you have an idea or find a bug, you can open a GitHub issue. Contributions to the source code are also welcome.
 
-- More built-in fonts and patterns.
-- Improvements to the drawing preview and editing tools.
-- Better project saving and loading.
+## License
 
-These are ideas, not features that are already finished.
-
-## Contributing
-
-If you find a bug or have an idea for a useful feature, feel free to open an issue on GitHub. You can also create your own fork of the project and submit a pull request if you want to improve the code.
-
-## Credits and license
-
-The project is released under the [MIT License](LICENSE).
-
+Zmajevi is released under the [MIT License](LICENSE).
