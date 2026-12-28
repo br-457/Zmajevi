@@ -31,6 +31,21 @@ Download `Zmajevi-v0.5.2-Windows-x64.exe` from the release. It is a standalone p
 
 If the release is not available yet, the build status is shown on the [Actions page](https://github.com/br-457/Zmajevi/actions). The executable is unsigned.
 
+
+### Windows security and download verification
+
+The Windows desktop release is currently unsigned. Microsoft Defender SmartScreen may show a reputation warning for new or unsigned software. A reputation warning is not the same as a confirmed antivirus malware detection, and the warning should not be ignored. If Windows reports a threat, do not run the file.
+
+The official release includes a [SHA-256 checksum file](https://github.com/br-457/Zmajevi/releases/download/v0.5.2/SHA256SUMS.txt). To verify the downloaded EXE without executing it, open PowerShell in its download folder and run:
+
+```powershell
+Get-FileHash .\Zmajevi-v0.5.2-Windows-x64.exe -Algorithm SHA256
+```
+
+Expected SHA-256: `40b26ed736a608d679381f09f867ed2879d369045991ebffc265314c86408acc`.
+
+A matching checksum verifies that the file matches the published release. It does not prove that the file is safe or remove a SmartScreen warning. Do not disable Defender or SmartScreen. A future release needs a valid code-signing certificate and established publisher reputation; see [Microsoft's guidance on SmartScreen reputation](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation).
+
 ## Getting started in a browser
 
 1. Download the project using the green **Code** button and choose **Download ZIP**.
