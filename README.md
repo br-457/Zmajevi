@@ -1,5 +1,9 @@
 # Zmajevi
 
+[English](#english) · [Slovenščina](#slovenščina)
+
+## English
+
 **An open-source 3D plotter design editor and Windows desktop app.**
 
 Zmajevi is my pen plotter project. My separate pen holder design is for the Bambu Lab P1S and P1P, but the **Zmajevi software is designed for a wide range of printers**, not just those two models. It includes several printer profiles and supports custom work areas. The pen holder files are not included in this repository.
@@ -95,3 +99,103 @@ If you have an idea or find a bug, you can open a GitHub issue. Contributions to
 ## License
 
 Zmajevi is released under the [MIT License](LICENSE).
+
+---
+
+## Slovenščina
+
+**Odprtokodni urejevalnik risb za 3D-plotter in namizna aplikacija za Windows.**
+
+Zmajevi je moj projekt ploterja s pisalom. Moja ločena zasnova držala za pisalo je namenjena tiskalnikoma Bambu Lab P1S in P1P, vendar je **program Zmajevi zasnovan za širok nabor tiskalnikov**, ne samo za ta dva modela. Vključuje več profilov tiskalnikov in podpira delovne površine po meri. Datoteke držala za pisalo niso vključene v ta repozitorij.
+
+Želel sem ustvariti preprost in razumljiv program, ki uporabniku hkrati omogoča dovolj nadzora nad videzom risbe.
+
+Urejevalnik deluje brez internetne povezave in je na voljo kot namizna aplikacija za Windows ali kot samostojna datoteka HTML.
+
+[**Prenos za Windows**](https://github.com/br-457/Zmajevi/releases/download/v0.5.4/Zmajevi-v0.5.4-Windows-x64.exe) · [Najnovejša izdaja](https://github.com/br-457/Zmajevi/releases/tag/v0.5.4) · [Prijava napake](https://github.com/br-457/Zmajevi/issues)
+
+### Funkcije
+
+- **Besedilo in pisave:** spreminjanje pisave, višine črk, razmika med črkami in vrsticami ter uvoz lastnih pisav.
+- **Orodja za risanje:** uvoz datotek SVG, ustvarjanje vzorcev ter izbira med obrisi in zapolnjenimi črkami.
+- **Urejanje risbe:** premikanje, spreminjanje velikosti in vrtenje objektov. Posamezne črke imajo lahko določen ali naključen zasuk.
+- **Delovna površina:** izbira profila tiskalnika ali vnos lastnih dimenzij. Predogled risbe in njenega položaja na delovni površini.
+- **Pregled mej risbe:** prikaz izrazitejše črtkane meje pred izvozom. To je samo vizualni pregled zasnove, ne preverjanje začetnega položaja ali fizičnega prostora. Med pregledom G-koda ni na voljo.
+- **Vmesnik:** preklop med svetlim in temnim načinom ter angleščino in slovenščino.
+
+### Kako začeti
+
+#### Namizna aplikacija za Windows
+
+Najnovejša različica je **v0.5.4**. Gre za prenosno aplikacijo za 64-bitni Windows z lastnim oknom, zato ne odpira običajnega spletnega brskalnika.
+
+Datoteko EXE prenesi s [strani izdaje](https://github.com/br-457/Zmajevi/releases/tag/v0.5.4). Ločena namestitev in uporabniški račun nista potrebna. Windows različica je prestala avtomatske teste urejevalnika in zagona, vključno s preverjanjem jezika, teme, predogleda risbe, profilov P1P/P1S in pregleda mej risbe.
+
+#### Različica za brskalnik
+
+Če želiš uporabljati HTML različico, prenesi izvorno kodo iz tega repozitorija kot ZIP, razširi arhiv in v sodobnem brskalniku odpri datoteko [`index.html`](index.html).
+
+### Uporaba
+
+1. **Odpri urejevalnik.** Izberi slovenščino ali angleščino ter želeno barvno temo.
+2. **Izberi vsebino.** Uporabi Text za besedilo, SVG za uvoz vektorske risbe ali Patterns za izbiro vgrajenega vzorca.
+3. **Uredi risbo.** Prilagodi pisavo, višino črk, razmike, polnilo obrisov ali zasuk. Na predogledu lahko risbo tudi izbereš, premakneš in spremeniš njeno velikost.
+4. **Izberi delovno površino.** Profila P1S in P1P uporabljata nazivno delovno površino 256 × 256 mm. Na voljo so tudi drugi profili in mere po meri. Predogled ne preverja fizičnih odmikov tiskalnika ali dosega pisala.
+5. **Predoglej risbo.** Vizualno preveri zasnovo in uporabi kontrole predvajanja za prikaz poti risanja.
+6. **Preglej mejo risbe (neobvezno).** V razdelku Export izberi Drawing boundary review. Poudarjena črtkana črta predstavlja območje risbe, ne dejanskih fizičnih omejitev tiskalnika z nameščenim dodatkom. Funkcija ne spreminja strojne programske opreme ali postopka določanja začetnega položaja ter ne izračunava razdalje med držalom pisala in dejansko tiskalno glavo. G-koda v tem načinu ni na voljo.
+7. **Izvozi risbo.** Ko je pripravljena, jo shrani kot SVG.
+
+Zmajevi je neodvisen programski projekt brez omejitve na določeno znamko tiskalnikov. Profili opisujejo nazivne dimenzije in ne zagotavljajo fizičnega dosega pisala ali združljivosti z vsemi tiskalniki.
+
+### Zakaj Windows prikazuje opozorilo SmartScreen?
+
+Zmajevi je nov projekt, njegova izvršljiva datoteka za Windows pa še ni digitalno podpisana. Microsoft Defender SmartScreen preverja ugled prenesenih aplikacij in njihovih izdajateljev. Zato lahko Windows prikaže opozorilo **"Windows protected your PC."**
+
+Opozorilo ni isto kot potrjena protivirusna zaznava. Z datoteko je vseeno treba ravnati previdno. Ne izklapljaj varnostne zaščite in ne zaganjaj datoteke, ki je bila prepoznana kot grožnja.
+
+Izdaja vključuje [kontrolno vsoto SHA-256](https://github.com/br-457/Zmajevi/releases/download/v0.5.4/SHA256SUMS.txt), s katero lahko preveriš, ali se prenesena datoteka ujema z objavljeno izdajo. Ujemanje kontrolne vsote ne zagotavlja varnosti. Več informacij najdeš v [Microsoftovi razlagi ugleda SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation).
+
+### Struktura projekta
+
+| Datoteka ali mapa | Namen |
+| --- | --- |
+| [index.html](index.html) | Celoten urejevalnik risb za plotter. |
+| [desktop/](desktop/) | Namizna aplikacija Electron. |
+| [package.json](package.json) | Podatki o aplikaciji in konfiguracija gradnje. |
+| [tests/](tests/) | Testi jezika, teme, geometrije risbe in načina pregleda. |
+| [.github/workflows/](.github/workflows/) | Avtomatizirana gradnja in objava Windows različice. |
+
+### Razvoj
+
+Za delo z izvorno kodo potrebuješ Node.js. Namesti odvisnosti projekta in zaženi namizno aplikacijo:
+
+```bash
+npm install
+npm start
+```
+
+Zagon testov:
+
+```bash
+npm test
+```
+
+Gradnja prenosne različice za Windows:
+
+```bash
+npm run build:win
+```
+
+### Različica 0.5.4
+
+HTML urejevalniku in namizni aplikaciji dodaja neobvezen pregled mej risbe s slovenskimi in angleškimi oznakami. Obstoječe območje risanja je mogoče prikazati z izrazitejšo črtkano črto. To ni zaščita pred fizičnimi trki. Ločeni CAD model držala za pisalo ne vsebuje referenčnega modela dejanske tiskalne glave, zato fizični odmiki tiskalnikov P1S/P1P niso preverjeni. Postopek določanja začetnega položaja tiskalnika ostaja nespremenjen.
+
+### Trenutno stanje
+
+Zmajevi je moj osebni odprtokodni projekt. Trenutna različica je na voljo za prenos in uporabo v obstoječi obliki. Ni določenega urnika posodobitev.
+
+Če imaš predlog ali najdeš napako, lahko odpreš GitHub issue. Dobrodošli so tudi prispevki k izvorni kodi.
+
+### Licenca
+
+Zmajevi je objavljen pod [licenco MIT](LICENSE).
