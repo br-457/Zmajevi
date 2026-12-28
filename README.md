@@ -2,7 +2,9 @@
 
 **An open-source 3D plotter design editor and Windows desktop app.**
 
-Zmajevi is my pen plotter design project, made with the Bambu Lab P1S and P1P in mind. I wanted to make a program that is easy to understand, but still gives the user enough control over how a drawing looks. It also supports custom work areas and other printer profiles.
+Zmajevi is my pen plotter project. My separate pen holder design is for the Bambu Lab P1S and P1P, but the **Zmajevi software is designed for a wide range of printers**, not just those two models. It includes several printer profiles and supports custom work areas. The pen holder files are not included in this repository.
+
+I wanted to make a program that is easy to understand, but still gives the user enough control over how a drawing looks.
 
 The editor works offline and is available as a Windows desktop app or a standalone HTML file.
 
@@ -37,7 +39,7 @@ If you prefer the HTML version, download the source code as a ZIP from this repo
 5. **Preview your artwork.** Check the design visually and use the playback controls to see the drawing path.
 6. **Export the design.** Save the artwork as an SVG when it is ready.
 
-Zmajevi is an independent software project. The P1S and P1P profiles describe their nominal bed sizes; they are not a guarantee of physical plotting compatibility.
+Zmajevi is an independent software project. It is not limited to a particular printer brand. The work area profiles describe nominal dimensions, not guaranteed physical pen reach or compatibility with every printer.
 
 ## Why does Windows show a SmartScreen warning?
 
