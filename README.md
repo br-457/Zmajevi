@@ -1,6 +1,6 @@
 # Zmajevi
 
-Zmajevi is a free and open-source project for creating drawings with a pen plotter. It includes a small design program and a separate 3D model of a pen holder concept for the Bambu Lab P1S.
+Zmajevi is a free and open-source project for creating drawings with a pen plotter.
 
 ## About the project
 
@@ -32,27 +32,11 @@ The program runs directly in a web browser. It does not need an account, a serve
 
 The current version is a standalone HTML app. You do not need to install additional software to open it. A Windows EXE is not included in this version.
 
-## The 3D model
-
-The hardware folder contains a three-part CAD concept for an adjustable pen holder for the P1S. The three main parts are a mount with a spring-shaped section, a pen holder, and a separate screw. There are also optional models for different pen sizes.
-
-![Preview of the three-part CAD concept](hardware/Zmajevi-P1S-v4-brez-napisa.png)
-
-The 3D models are separate from the software. STL files are useful for viewing the model in a slicer, while STEP files allow the design to be inspected and edited in CAD software.
-
-This is still a CAD concept, not a fully tested printer accessory. The actual fit, part strength, spring behavior, and clearances have not been verified on a real P1S. The model should be reviewed by someone experienced with printer hardware before any physical use.
-
-See the [hardware documentation](hardware/README.md) for the details, original source, and current limitations.
-
 ## Project files
 
 | File or folder | What's inside |
 | --- | --- |
 | [index.html](index.html) | The complete Zmajevi editor, version 0.5.1. |
-| [hardware/CAD](hardware/CAD/) | The STEP assembly and separate CAD model files. |
-| [hardware/STL](hardware/STL-3-LO%C4%8CENI-DELI/) | The three main STL parts. |
-| [Optional pen liners](hardware/STL-OPTIONAL-PEN-LINERS/) | Additional CAD concept parts. |
-| [Hardware documentation](hardware/README.md) | Information about the model and its limitations. |
 | [tests](tests/) | A test for language and theme settings. |
 
 ## Current version
@@ -67,7 +51,7 @@ For those interested in the code, the theme and language regression test can be 
 node tests/theme.test.cjs
 ```
 
-This checks the theme and language logic using a simulated document. It is not a full browser or hardware test.
+This checks the theme and language logic using a simulated document. It is not a full browser test.
 
 ## Ideas for the future
 
@@ -77,7 +61,6 @@ Some things that could be improved in future versions:
 - More built-in fonts and patterns.
 - Improvements to the drawing preview and editing tools.
 - Better project saving and loading.
-- More testing and documentation for the CAD concept.
 
 These are ideas, not features that are already finished.
 
@@ -89,6 +72,3 @@ If you find a bug or have an idea for a useful feature, feel free to open an iss
 
 The project is released under the [MIT License](LICENSE).
 
-The hardware concept is based on the open-source [P1S Pen Plotter by gtls64](https://github.com/gtls64/p1s-pen-plotter), using commit `086a4d56dc0a8af6294d29b299c900401b80a59d`. The original [MIT license and credit](hardware/LICENSE-original.txt) are included in this repository.
-
-Zmajevi is an independent project and is not affiliated with Bambu Lab.
