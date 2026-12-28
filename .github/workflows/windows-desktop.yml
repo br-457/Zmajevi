@@ -39,7 +39,7 @@ jobs:
           $proc = Start-Process -FilePath $app -ArgumentList '--smoke-test' -PassThru
           if (!$proc.WaitForExit(60000)) { $proc.Kill(); throw 'Desktop smoke test timed out' }
           if ($proc.ExitCode -ne 0) { throw "Desktop smoke test failed: $($proc.ExitCode)" }
-          $exe = Get-Item 'dist/Zmajevi-v0.5.3-Windows-x64.exe'
+          $exe = Get-Item 'dist/Zmajevi-v0.5.4-Windows-x64.exe'
           if ($exe.Length -lt 10000000) { throw 'Portable file is unexpectedly small' }
           $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  $($exe.Name)" | Set-Content -Encoding ascii 'dist/SHA256SUMS.txt'
@@ -47,7 +47,7 @@ jobs:
         with:
           name: Zmajevi-Windows-x64
           path: |
-            dist/Zmajevi-v0.5.3-Windows-x64.exe
+            dist/Zmajevi-v0.5.4-Windows-x64.exe
             dist/SHA256SUMS.txt
           if-no-files-found: error
   publish:
@@ -67,11 +67,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if gh release view v0.5.3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo 'Release v0.5.3 already exists; not overwriting it.'
+          if gh release view v0.5.4 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release v0.5.4 already exists; not overwriting it.'
           else
-            gh release create v0.5.3 release/Zmajevi-v0.5.3-Windows-x64.exe release/SHA256SUMS.txt \
+            gh release create v0.5.4 release/Zmajevi-v0.5.4-Windows-x64.exe release/SHA256SUMS.txt \
               --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --title 'Zmajevi v0.5.3 — Windows desktop' \
-              --notes 'Standalone portable Windows x64 desktop application. Opens its own offline window, not a browser tab. Optimized preview calculations and retained English and Slovenian Electron language resources. The executable is unsigned; automated editor and desktop startup tests passed.'
+              --title 'Zmajevi v0.5.4 — Windows desktop' \
+              --notes 'Standalone portable Windows x64 desktop application. Opens its own offline window, not a browser tab. Adds an optional drawing boundary review. G-code is unavailable during review; this is not physical collision detection and does not change printer homing. The executable is unsigned; automated editor and desktop startup tests passed.'
           fi

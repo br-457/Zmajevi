@@ -16,6 +16,7 @@ The editor works offline and is available as a Windows desktop app or a standalo
 - **Drawing tools:** import SVG files, create patterns and choose between letter outlines and filled letters.
 - **Design editing:** move, resize and rotate objects using the editor. Individual letters can also have a fixed or random rotation.
 - **Work area:** select a printer bed profile or enter custom dimensions. Preview your drawing and its position on the work area.
+- **Drawing boundary review:** show a more prominent dashed design boundary before export. This is a visual design check only, not a homing or physical clearance check. G-code is unavailable during review.
 - **Interface:** switch between light and dark mode and between English and Slovenian.
 
 ## Getting started
@@ -37,7 +38,8 @@ If you prefer the HTML version, download the source code as a ZIP from this repo
 3. **Edit your design.** Adjust the font, letter height, spacing, outline fill or rotation. You can also select and drag the design on the preview to change its position and size.
 4. **Select the work area.** The P1S and P1P profiles use a nominal 256 × 256 mm design area. Other profiles and custom sizes are also available. The preview does not verify physical printer clearances or pen reach.
 5. **Preview your artwork.** Check the design visually and use the playback controls to see the drawing path.
-6. **Export the design.** Save the artwork as an SVG when it is ready.
+6. **Review the drawing boundary (optional).** In the Export section, select Drawing boundary review. The highlighted dashed line represents the design area, not the physical limits of a printer with an attachment. This feature does not alter printer firmware or homing, and it does not calculate the distance between a pen holder and the real toolhead. G-code is unavailable in this review mode.
+7. **Export the design.** Save the artwork as an SVG when it is ready.
 
 Zmajevi is an independent software project. It is not limited to a particular printer brand. The work area profiles describe nominal dimensions, not guaranteed physical pen reach or compatibility with every printer.
 
@@ -56,7 +58,7 @@ The release includes a [SHA-256 checksum](https://github.com/br-457/Zmajevi/rele
 | [index.html](index.html) | The complete plotter design editor. |
 | [desktop/](desktop/) | The Electron desktop application. |
 | [package.json](package.json) | App information and build configuration. |
-| [tests/](tests/) | Tests for language, theme settings and drawing geometry. |
+| [tests/](tests/) | Tests for language, theme settings, drawing geometry and the review mode. |
 | [.github/workflows/](.github/workflows/) | Automated Windows build and release process. |
 
 ## Development
@@ -80,9 +82,9 @@ To build the portable Windows version:
 npm run build:win
 ```
 
-## Version 0.5.3
+## Version 0.5.4
 
-This version optimizes drawing transformations and font measurements without changing the design calculations, adds the P1P work area profile and reduces the desktop package by keeping the English and Slovenian Electron language resources.
+Adds an optional drawing boundary review to the HTML editor and desktop app, with English and Slovenian labels. The existing drawing area can be displayed with a more prominent dashed line. It is not a physical collision safeguard. The separate pen holder CAD does not include a reference model of the actual printer toolhead, so actual P1S/P1P clearance is not verified. Printer homing is unchanged.
 
 ## Current status
 

@@ -63,6 +63,20 @@ function createWindow() {
             el('preset').value = 'bambu-p1p';
             el('preset').dispatchEvent(new Event('input'));
             if (Number(el('bedW').value) !== 256 || Number(el('bedH').value) !== 256) return false;
+            const svgDisabled = el('exportSvg').disabled;
+            el('clearanceReview').click();
+            if (!el('clearanceReview').checked || !el('exportG').disabled ||
+                el('clearanceNote').classList.contains('hidden') ||
+                el('previewText').textContent !== 'Pregled risbe: G-code ni na voljo.' ||
+                el('exportSvg').disabled !== svgDisabled || !paths.length) return false;
+            el('langEN').click();
+            if (el('previewText').textContent !== 'Drawing review: G-code is unavailable.' ||
+                !el('exportG').disabled) return false;
+            el('themeToggle').click();
+            if (!el('exportG').disabled || el('clearanceNote').classList.contains('hidden')) return false;
+            el('preset').value = 'bambu-p1s';
+            el('preset').dispatchEvent(new Event('input'));
+            if (!el('exportG').disabled || !paths.length || !el('clearanceReview').checked) return false;
             const points = transform([[[0,0],[10,10]]]);
             return points.length === 1 && points[0].length === 2 && points[0].flat().every(Number.isFinite);
           })()
