@@ -47,11 +47,25 @@ function createWindow() {
     window.webContents.once('did-finish-load', async () => {
       try {
         const ok = await window.webContents.executeJavaScript(`
-          document.title === 'Zmajevi' &&
-          !!document.getElementById('canvas') &&
-          !!document.getElementById('themeToggle') &&
-          !!document.getElementById('langEN') &&
-          typeof window.require === 'undefined'
+          (() => {
+            if (document.title !== 'Zmajevi' || !document.getElementById('canvas') || typeof window.require !== 'undefined') return false;
+            const el = id => document.getElementById(id);
+            el('langEN').click();
+            el('themeToggle').click();
+            const dark = document.documentElement.dataset.theme === 'dark';
+            if (el('themeLabel').textContent !== (dark ? 'Dark mode' : 'Light mode')) return false;
+            el('langSL').click();
+            if (el('themeLabel').textContent !== (dark ? 'Temni način' : 'Svetli način')) return false;
+            document.querySelector('[data-mode="text"]').click();
+            el('text').value = 'Zmajevi test';
+            el('text').dispatchEvent(new Event('input'));
+            if (!geometry.length || !paths.length || !el('canvas').width) return false;
+            el('preset').value = 'bambu-p1p';
+            el('preset').dispatchEvent(new Event('input'));
+            if (Number(el('bedW').value) !== 256 || Number(el('bedH').value) !== 256) return false;
+            const points = transform([[[0,0],[10,10]]]);
+            return points.length === 1 && points[0].length === 2 && points[0].flat().every(Number.isFinite);
+          })()
         `);
         finishSmoke(ok ? 0 : 1, ok ? 'Desktop smoke test passed' : 'Missing editor or unexpected Node access');
       } catch (error) {

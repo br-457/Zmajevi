@@ -2,7 +2,7 @@
 
 **An open-source 3D plotter design editor and Windows desktop app.**
 
-Zmajevi is my project for creating text, drawings and patterns for a pen plotter. I wanted to make a program that is easy to understand, but still gives the user enough control over how a drawing looks.
+Zmajevi is my pen plotter design project, made with the Bambu Lab P1S and P1P in mind. I wanted to make a program that is easy to understand, but still gives the user enough control over how a drawing looks. It also supports custom work areas and other printer profiles.
 
 The editor works offline and is available as a Windows desktop app or a standalone HTML file.
 
@@ -28,6 +28,17 @@ Download the EXE from the [release page](https://github.com/br-457/Zmajevi/relea
 
 If you prefer the HTML version, download the source code as a ZIP from this repository, extract it, and open [`index.html`](index.html) in a modern browser.
 
+## Usage
+
+1. **Open the editor.** Choose English or Slovenian and your preferred color theme.
+2. **Choose your content.** Use Text to write something, SVG to import a vector drawing, or Patterns to select a built-in design.
+3. **Edit your design.** Adjust the font, letter height, spacing, outline fill or rotation. You can also select and drag the design on the preview to change its position and size.
+4. **Select the work area.** The P1S and P1P profiles use a nominal 256 × 256 mm design area. Other profiles and custom sizes are also available. The preview does not verify physical printer clearances or pen reach.
+5. **Preview your artwork.** Check the design visually and use the playback controls to see the drawing path.
+6. **Export the design.** Save the artwork as an SVG when it is ready.
+
+Zmajevi is an independent software project. The P1S and P1P profiles describe their nominal bed sizes; they are not a guarantee of physical plotting compatibility.
+
 ## Why does Windows show a SmartScreen warning?
 
 Zmajevi is a new project and the Windows executable is not digitally signed yet. Microsoft Defender SmartScreen checks the reputation of downloaded applications and their publishers. That is why Windows may show **"Windows protected your PC."**
@@ -43,7 +54,7 @@ The release includes a [SHA-256 checksum](https://github.com/br-457/Zmajevi/rele
 | [index.html](index.html) | The complete plotter design editor. |
 | [desktop/](desktop/) | The Electron desktop application. |
 | [package.json](package.json) | App information and build configuration. |
-| [tests/](tests/) | Tests for language and theme settings. |
+| [tests/](tests/) | Tests for language, theme settings and drawing geometry. |
 | [.github/workflows/](.github/workflows/) | Automated Windows build and release process. |
 
 ## Development
@@ -69,7 +80,7 @@ npm run build:win
 
 ## Current status
 
-Zmajevi is still being developed. I plan to improve the editor, add more design options and fix problems as they are found.
+Zmajevi is my personal open-source project. The current version is available to download and use as it is. There is no fixed update schedule.
 
 If you have an idea or find a bug, you can open a GitHub issue. Contributions to the source code are also welcome.
 
