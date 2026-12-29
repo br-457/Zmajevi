@@ -1,14 +1,14 @@
 {
   "name": "zmajevi",
   "productName": "Zmajevi",
-  "version": "0.5.4",
-  "description": "Offline desktop editor for pen-plotter designs",
+  "version": "0.5.5",
+  "description": "Offline artwork editor review for pen-plotter designs",
   "author": "Zmajevi contributors",
   "license": "MIT",
   "main": "desktop/main.cjs",
   "scripts": {
     "start": "electron .",
-    "test": "node tests/theme.test.cjs && node tests/geometry.test.cjs && node tests/review.test.cjs && node --check desktop/main.cjs",
+    "test": "node tests/theme.test.cjs && node tests/geometry.test.cjs && node tests/review.test.cjs && node tests/editor.test.cjs && node --check desktop/main.cjs",
     "build:win": "electron-builder --win portable --x64 --publish never"
   },
   "devDependencies": {

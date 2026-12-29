@@ -1,0 +1,25 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8'),script=html.split('<script>')[1].split('</script>')[0];
+const between=(a,b)=>script.slice(script.indexOf(a),script.indexOf(b,script.indexOf(a)+a.length));
+const line=name=>script.split('\n').find(l=>l.startsWith('function '+name+'('));
+const ctx=vm.createContext({t:x=>x});
+vm.runInContext(between('function splitPath(','function svgLengthPx(')+line('svgLengthPx')+'\n'+line('svgViewport')+'\n'+line('svgHidden'),ctx);
+const run=(expr,variables={})=>{Object.assign(ctx,variables);return JSON.parse(JSON.stringify(vm.runInContext(expr,ctx)))};
+assert.deepEqual(run('splitPath(d)',{d:'M0 0 A10 10 0 0110 20 m1 2 l3 4z'}),['M 0 0 A 10 10 0 0 1 10 20','M 11 22 l 3 4 Z']);
+assert.deepEqual(run('splitPath(d)',{d:'m10-2 4e0 5.2zM80 9h2v-3'}),['M 10 -2 l 4 5.2 Z','M 80 9 h 2 v -3']);
+for(const d of ['M0 0 A2 2 0 211 2','M0 0 L2','L0 0','M0 0 X2 4','M0 0 L1.2e 3','M0 0 A-1 1 0 011 2'])assert.throws(()=>vm.runInContext('splitPath(d)',Object.assign(ctx,{d})));
+assert.ok(Math.abs(run('svgLengthPx("50mm")')-50*96/25.4)<1e-8);
+assert.equal(run('svgLengthPx("2in")'),192);
+assert.equal(run('svgLengthPx("100%")'),null);
+ctx.node={getAttribute:k=>({width:'50mm',height:'25mm',viewBox:'0 0 100 50'}[k]??null)};
+assert.ok(Math.abs(run('svgViewport(node).w')-50*96/25.4)<1e-8);
+for(const [attr,expected] of [[{display:'none'},true],[{visibility:'hidden'},true],[{style:'fill:black; display: none !important;'},true],[{style:'visibility: collapse'},true],[{display:'inline'},false]]){ctx.node={getAttribute:k=>attr[k]??null};assert.equal(run('svgHidden(node)'),expected);}
+assert.ok(line('validate').includes('if(unsupported)return unsupported'));
+assert.ok(line('textPaths').includes('Emoji niso podprti v risbi.'));
+assert.ok(line('snapshot').includes('for(const id of fields)'));
+assert.ok(script.includes("localStorage.setItem('zmajevi-editor-autosave'"));
+assert.ok(html.includes('id="progress" aria-label='));
+assert.ok(html.includes('id="svgInput" aria-label='));
+assert.ok(script.includes('stroke-linecap="round"'));
+console.log('PASS: compact arcs, invalid tokens, physical units, hidden content, editor validation and project history scaffolding.');
