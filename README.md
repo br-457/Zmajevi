@@ -4,6 +4,9 @@
 
 ## English
 
+> [!WARNING]
+> **Experimental hardware status.** The current release's generated machine commands have not been verified on a modified printer. Do not execute them on physical hardware. Heating/cooling status, homing, movement clearance, starting and ending position, firmware state, and Z limits are not verified; overheating, fire or collisions are possible. The [editor-review branch](https://github.com/br-457/Zmajevi/tree/editor-review-v0.5.5) provides improved artwork editing, a machine-risk review, and non-executable reports only. Software tests do not certify physical safety.
+
 **An open-source 3D plotter design editor and Windows desktop app.**
 
 Zmajevi is my pen plotter project. My separate pen holder design is for the Bambu Lab P1S and P1P, but the **Zmajevi software is designed for a wide range of printers**, not just those two models. It includes several printer profiles and supports custom work areas. The pen holder files are not included in this repository.
@@ -103,6 +106,9 @@ Zmajevi is released under the [MIT License](LICENSE).
 ---
 
 ## Slovenščina
+
+> [!WARNING]
+> **Eksperimentalno stanje strojne opreme.** Strojni ukazi trenutne izdaje na predelanem tiskalniku niso preverjeni. Ne izvajajte jih na fizični napravi. Gretje in hlajenje, začetni položaj, fizični odmiki, začetni in končni premiki, stanje strojne programske opreme in omejitve Z niso preverjeni; mogoči so pregrevanje, požar ali trki. [Razvojna veja urejevalnika](https://github.com/br-457/Zmajevi/tree/editor-review-v0.5.5) ponuja izboljšano urejanje risb, pregled strojnih tveganj in samo neizvedljiva poročila. Programsko testiranje ne potrjuje fizične varnosti.
 
 **Odprtokodni urejevalnik risb za 3D-plotter in namizna aplikacija za Windows.**
 
