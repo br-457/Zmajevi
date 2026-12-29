@@ -8,5 +8,5 @@ const run=x=>JSON.parse(JSON.stringify(vm.runInContext(x,ctx)));
 const audit=run('machineRiskAudit()');assert.deepEqual(audit.map(x=>x.issue),[1,2,3,4,5,6,7,8,9,11,12,25]);assert.ok(audit.every(x=>!x.machine_commands_emitted&&['unverified','inactive'].includes(x.state)));assert.equal(audit.filter(x=>x.state==='inactive').length,2);
 assert.equal(run('previewEase(0)'),0);assert.equal(run('previewEase(.5)'),.5);assert.equal(run('previewEase(1)'),1);assert.ok(run('previewEase(.1)')<.1);assert.ok(run('previewEase(.9)')>.9);
 assert.equal(run('artworkLengthStats().short_paths'),1);assert.equal(run('artworkLengthStats().drawing_mm'),1.1);
-assert.ok(html.includes('id="hardwareWarning"'));assert.ok(html.includes('role="alert" id="hardwareWarning"'));assert.ok(extract('function artworkReport(').includes('machine_runtime:null'));
+assert.equal((html.match(/id="hardwareWarning"/g)||[]).length,1);assert.ok(html.includes('role="alert" id="hardwareWarning"'));assert.ok(extract('function artworkReport(').includes('machine_runtime:null'));
 console.log('PASS: explicit unverified machine risks, visual short path notice, non-machine playback easing.');

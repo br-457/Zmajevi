@@ -51,7 +51,7 @@ async function browserSmoke() {
   check(saved.settings.text==='AUTOSAVE'&&saved.version===6,'autosave');
   await applyProject(saved);check(el('text').value==='AUTOSAVE','restore project');
   check(el('exportG').disabled&&artworkReport().type==='artwork-report-not-machine-commands','command-free output');
-  check(el('hardwareWarning').getAttribute('role')==='alert'&&el('machineAuditList').children.length===12,'persistent risk warning');
+  check(el('hardwareWarning').getAttribute('role')==='alert'&&document.querySelectorAll('#hardwareWarning').length===1&&artworkReport().machine_risk_review.length===12,'persistent risk warning');
   check(artworkReport().machine_risk_review.every(r=>!r.machine_commands_emitted)&&artworkReport().machine_runtime===null,'unverified machine audit');
   check(previewEase(.5)===.5&&previewEase(.1)<.1,'screen animation easing');
   return true;
